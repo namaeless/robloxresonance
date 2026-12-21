@@ -4,7 +4,6 @@
 --by Script Hub FTAP UNLOCK FREE RESONANSE V2.9 https://t.me/Scriptftap
 --by Script Hub FTAP UNLOCK FREE RESONANSE V2.9 https://t.me/Scriptftap
 --icons fixed by namaeless
---object groups patched
 
 local sources = {}
 sources.Intro = [====[
@@ -39580,6 +39579,12 @@ Escape Timer: %*]]
 				BloomIntensity = 0.1,
 				Saturation = 0.05,
 				TintColor = Color3.fromRGB(255, 224, 219),
+				SunColor = Color3.fromRGB(240, 127, 14),
+				FogColor = Color3.fromRGB(94, 76, 106),
+				FogStart = 0,
+				FogEnd = 1000,
+				Ambient = Color3.fromRGB(59, 33, 27),
+				OutdoorAmbient = Color3.fromRGB(34, 0, 49),
 			},
 			Effects = {},
 		}
@@ -39610,14 +39615,14 @@ Escape Timer: %*]]
 
 					Lighting.Brightness = settings_.Brightness
 					Lighting.ColorShift_Bottom = Color3.fromRGB(11, 0, 20)
-					Lighting.ColorShift_Top = Color3.fromRGB(240, 127, 14)
-					Lighting.OutdoorAmbient = Color3.fromRGB(34, 0, 49)
-					Lighting.FogColor = Color3.fromRGB(94, 76, 106)
-					Lighting.FogEnd = 1000
-					Lighting.FogStart = 0
+					Lighting.ColorShift_Top = settings_.SunColor
+					Lighting.OutdoorAmbient = settings_.OutdoorAmbient
+					Lighting.FogColor = settings_.FogColor
+					Lighting.FogEnd = settings_.FogEnd
+					Lighting.FogStart = settings_.FogStart
 					Lighting.ExposureCompensation = settings_.Exposure
 					Lighting.ShadowSoftness = 0
-					Lighting.Ambient = Color3.fromRGB(59, 33, 27)
+					Lighting.Ambient = settings_.Ambient
 
 					for _, v21 in ipairs({
 						{ "BloomEffect", { Intensity = settings_.BloomIntensity, Threshold = 0, Size = 100 } },
@@ -39720,6 +39725,86 @@ Escape Timer: %*]]
 
 				if colorCorrectionEffect and colorCorrectionEffect.Parent then
 					colorCorrectionEffect.Saturation = saturation
+				end
+			end,
+		})
+
+		v21:AddLabel("Sun Color"):AddColorPicker("ShaderSunColor", {
+			Default = tbl17.Settings.SunColor,
+			Title = "Sun Color",
+			Callback = function(sunColor)
+				tbl17.Settings.SunColor = sunColor
+
+				if tbl8.Shaders then
+					Lighting.ColorShift_Top = sunColor
+				end
+			end,
+		})
+
+		v21:AddLabel("Ambient Color"):AddColorPicker("ShaderAmbient", {
+			Default = tbl17.Settings.Ambient,
+			Title = "Ambient Color",
+			Callback = function(ambient)
+				tbl17.Settings.Ambient = ambient
+
+				if tbl8.Shaders then
+					Lighting.Ambient = ambient
+				end
+			end,
+		})
+
+		v21:AddLabel("Outdoor Ambient Color"):AddColorPicker("ShaderOutdoorAmbient", {
+			Default = tbl17.Settings.OutdoorAmbient,
+			Title = "Outdoor Ambient Color",
+			Callback = function(outdoorAmbient)
+				tbl17.Settings.OutdoorAmbient = outdoorAmbient
+
+				if tbl8.Shaders then
+					Lighting.OutdoorAmbient = outdoorAmbient
+				end
+			end,
+		})
+
+		v21:AddLabel("Fog Color"):AddColorPicker("ShaderFogColor", {
+			Default = tbl17.Settings.FogColor,
+			Title = "Fog Color",
+			Callback = function(fogColor)
+				tbl17.Settings.FogColor = fogColor
+
+				if tbl8.Shaders then
+					Lighting.FogColor = fogColor
+				end
+			end,
+		})
+
+		v21:AddSlider("ShaderFogStart", {
+			Text = "Fog Start",
+			Default = tbl17.Settings.FogStart,
+			Min = 0,
+			Max = 5000,
+			Rounding = 0,
+			Compact = true,
+			Callback = function(fogStart)
+				tbl17.Settings.FogStart = fogStart
+
+				if tbl8.Shaders then
+					Lighting.FogStart = fogStart
+				end
+			end,
+		})
+
+		v21:AddSlider("ShaderFogEnd", {
+			Text = "Fog End",
+			Default = tbl17.Settings.FogEnd,
+			Min = 0,
+			Max = 10000,
+			Rounding = 0,
+			Compact = true,
+			Callback = function(fogEnd)
+				tbl17.Settings.FogEnd = fogEnd
+
+				if tbl8.Shaders then
+					Lighting.FogEnd = fogEnd
 				end
 			end,
 		})
